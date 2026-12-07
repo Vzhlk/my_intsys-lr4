@@ -12,6 +12,7 @@ import sys
 import tarfile
 import time
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import httpx
 import yaml
@@ -71,6 +72,10 @@ def main():
         raise SystemExit('Run this setup in the Linux Colab/Kaggle GPU runtime, not on the laptop.')
     os.chdir(ROOT)
     ep = yaml.safe_load(Path('configs/endpoint.yaml').read_text(encoding='utf-8'))
+    endpoint = urlsplit(ep['base_url'])
+    if endpoint.hostname != '127.0.0.1' or not endpoint.port:
+        raise SystemExit('GPU server must use an explicit local loopback port')
+    health_url = f'http://127.0.0.1:{endpoint.port}/health'
     gpu = subprocess.check_output(['nvidia-smi', '--query-gpu=name,compute_cap', '--format=csv,noheader'], text=True).strip()
     print('GPU:', gpu, flush=True)
     arch = gpu.splitlines()[0].rsplit(',', 1)[1].strip().replace('.', '')
@@ -101,30 +106,30 @@ def main():
     if sha != ep['model_sha256']:
         raise SystemExit('Model SHA-256 differs from LR1; stop')
     try:
-        h = httpx.get('http://127.0.0.1:8080/health', timeout=2)
+        h = httpx.get(health_url, timeout=2)
         if h.status_code == 200:
-            print('Port 8080 already healthy; inspect its passport before reuse.')
+            print('Configured endpoint already healthy; inspect its passport before reuse.')
             return
     except httpx.HTTPError:
         pass
     Path('logs').mkdir(exist_ok=True)
     cmd = [str(binary), '-m', str(model), '-ngl', str(ep['gpu_layers']),
            '-c', str(ep['context_tokens']), '-np', str(ep['slots']),
-           '--jinja', '--port', '8080', '--metrics', '--no-context-shift']
+           '--jinja', '--host', '127.0.0.1', '--port', str(endpoint.port), '--metrics', '--no-context-shift']
     log = open('logs/server_gpu.log', 'ab', buffering=0)
     proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
     for _ in range(120):
         if proc.poll() is not None:
             raise SystemExit('Server exited. Read logs/server_gpu.log')
         try:
-            if httpx.get('http://127.0.0.1:8080/health', timeout=2).status_code == 200:
+            if httpx.get(health_url, timeout=2).status_code == 200:
                 passport = {'gpu': gpu, 'llama_cpp_commit': commit, 'model_sha256': sha,
                             'binary_provenance': binary_provenance,
                             'model_revision': ep['model_revision'], 'command': cmd,
                             'pid': proc.pid, 'started_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
                             'nvidia_smi': subprocess.check_output(['nvidia-smi'], text=True)}
                 Path('data/server_passport.json').write_text(json.dumps(passport, indent=2), encoding='utf-8')
-                print('GPU server ready: http://127.0.0.1:8080/v1', flush=True)
+                print('GPU server ready: ' + ep['base_url'], flush=True)
                 return
         except httpx.HTTPError:
             pass
