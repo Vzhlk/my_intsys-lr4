@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.pytest_cache/
+runs/
+runs_debug/
+logs/
+models/
+tools/
+mlruns/
+mlflow.db*
+lr4_artifacts.zip
+report/qa/
+.env
+*.key
+data/server_passport.json
+data/preflight_gpu.json
