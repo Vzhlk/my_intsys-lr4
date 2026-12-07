@@ -9,6 +9,7 @@ import os
 import platform
 import subprocess
 import sys
+import tarfile
 import time
 from pathlib import Path
 
@@ -23,7 +24,49 @@ def run(args):
     subprocess.run(args, check=True)
 
 
+def prebuilt_server():
+    """Official pinned Linux CUDA 12.8 distribution, with release asset digests."""
+    target = ROOT / 'tools/llama-b12406-cuda12.8'
+    target.mkdir(parents=True, exist_ok=True)
+    assets = [
+        ('llama-b12406-bin-ubuntu-cuda-12.8-x64.tar.gz',
+         '3d964a2fd1392c38b37df6b0667d58098be4985b0cfb5e8ba2bb46d2c748da96'),
+        ('cudart-llama-b12406-bin-ubuntu-cuda-12.8-x64.tar.gz',
+         'c69ea3be98fb708ae418864f3b8cec44c719512522dfdbbe1372462c08d58025'),
+    ]
+    provenance = []
+    for name, digest in assets:
+        url = 'https://github.com/ggml-org/llama.cpp/releases/download/b12406/' + name
+        archive = target / name
+        if not archive.exists():
+            print('Downloading official release:', name, flush=True)
+            with httpx.stream('GET', url, follow_redirects=True, timeout=600) as response:
+                response.raise_for_status()
+                with archive.open('wb') as stream:
+                    for chunk in response.iter_bytes():
+                        stream.write(chunk)
+        with archive.open('rb') as stream:
+            actual = hashlib.file_digest(stream, 'sha256').hexdigest()
+        if actual != digest:
+            raise SystemExit('Official archive hash mismatch: ' + name)
+        with tarfile.open(archive, 'r:gz') as package:
+            package.extractall(target, filter='data')
+        provenance.append({'url': url, 'sha256': actual})
+    binaries = list(target.rglob('llama-server'))
+    if len(binaries) != 1:
+        raise SystemExit('Cannot uniquely locate official llama-server')
+    library_dirs = sorted({str(p.parent) for p in target.rglob('*.so*') if p.is_file()})
+    os.environ['LD_LIBRARY_PATH'] = ':'.join(library_dirs + [os.environ.get('LD_LIBRARY_PATH', '')])
+    version = subprocess.check_output([str(binaries[0]), '--version'], text=True, stderr=subprocess.STDOUT)
+    if '5c008e0' not in version:
+        raise SystemExit('Official binary version differs: ' + version)
+    return binaries[0], {'type': 'official-release', 'assets': provenance, 'version': version}
+
+
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--prebuilt', action='store_true', help='Use verified official Linux CUDA 12.8 binaries')
+    args = parser.parse_args()
     if platform.system() != 'Linux':
         raise SystemExit('Run this setup in the Linux Colab/Kaggle GPU runtime, not on the laptop.')
     os.chdir(ROOT)
@@ -41,7 +84,10 @@ def main():
     # Separate build tree keeps any failed, automatically downloaded UI assets intact.
     build = tools / 'build-api'
     binary = build / 'bin/llama-server'
-    if not binary.exists():
+    binary_provenance = {'type': 'source-build', 'cuda_arch': arch}
+    if args.prebuilt:
+        binary, binary_provenance = prebuilt_server()
+    elif not binary.exists():
         run(['cmake', '-S', str(tools), '-B', str(build), '-DGGML_CUDA=ON',
              '-DGGML_NATIVE=OFF', '-DLLAMA_CURL=OFF', '-DCMAKE_BUILD_TYPE=Release',
              '-DLLAMA_BUILD_UI=OFF', '-DLLAMA_USE_PREBUILT_UI=OFF',
@@ -73,6 +119,7 @@ def main():
         try:
             if httpx.get('http://127.0.0.1:8080/health', timeout=2).status_code == 200:
                 passport = {'gpu': gpu, 'llama_cpp_commit': commit, 'model_sha256': sha,
+                            'binary_provenance': binary_provenance,
                             'model_revision': ep['model_revision'], 'command': cmd,
                             'pid': proc.pid, 'started_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
                             'nvidia_smi': subprocess.check_output(['nvidia-smi'], text=True)}
