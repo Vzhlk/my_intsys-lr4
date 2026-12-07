@@ -40,7 +40,13 @@ subprocess.run([str(PY), '-m', 'pip', 'install', '-r', 'requirements.txt'], chec
 subprocess.run(['git', 'config', 'user.name', 'Viktoria Mitina'], check=True)
 subprocess.run(['git', 'config', 'user.email', '154550019+Vzhlk@users.noreply.github.com'], check=True)
 def run(*args):
-    subprocess.run([str(PY), *args], cwd=ROOT, check=True)
+    command = [str(PY), '-u', *args]
+    print('RUN:', ' '.join(command), flush=True)
+    proc = subprocess.Popen(command, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+    for line in proc.stdout:
+        print(line, end='', flush=True)
+    if proc.wait():
+        raise subprocess.CalledProcessError(proc.returncode, command)
 print('Project ready:', ROOT)
 '''),
 md('''## Необязательная резервная копия на Google Drive
@@ -67,7 +73,7 @@ md('''## Проверки подключения стенда и запуск м
 
 Проверки не используют ответы модели. Сценарный диагностический агент знает эталонные действия только для проверки стенда; его результат 36/40 нельзя выдавать за качество нашего агента.
 '''),
-code('''run('-m', 'pytest', 'tests/test_harness.py', '-q')
+code('''run('-m', 'pytest', 'tests/', '-q')
 run('prepare_data.py')
 run('scripts/check_stand.py')
 run('scripts/prepare_gpu.py')
