@@ -9,6 +9,7 @@ import json
 import os
 import secrets
 import shutil
+import subprocess
 import sys
 import time
 from datetime import datetime
@@ -73,6 +74,11 @@ def main():
         meta = {'series': series, 'status': 'running', 'started': now(), 'debug': args.debug,
                 'commit': commit, 'input_sha256': hashes, 'planned': len(jobs), 'jobs': jobs,
                 'versions': versions(), 'server': passport}
+        deployment = Path('data/server_passport.json')
+        if deployment.exists():
+            meta['deployment'] = json.loads(deployment.read_text(encoding='utf-8'))
+        freeze = subprocess.check_output([sys.executable, '-m', 'pip', 'freeze'], text=True)
+        (path / 'requirements.txt').write_text(freeze, encoding='utf-8', newline='\n')
         dump(path / 'config.json', {'experiment': cfg, 'endpoint': ep})
         with (path / 'config.yaml').open('w', encoding='utf-8', newline='\n') as f:
             yaml.safe_dump({'experiment': cfg, 'endpoint': ep}, f, allow_unicode=True)

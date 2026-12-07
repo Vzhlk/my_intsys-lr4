@@ -1,6 +1,7 @@
 """Run metadata, git provenance, immediate records and MLflow archive."""
 import hashlib
 import json
+import platform
 import subprocess
 from datetime import datetime, timezone
 from importlib.metadata import version
@@ -39,7 +40,8 @@ def append(path, obj):
 
 
 def versions():
-    return {lib: version(lib) for lib in ['agentdojo', 'openai', 'mlflow', 'pydantic', 'httpx', 'pyyaml']}
+    return {'python': platform.python_version(), 'platform': platform.platform(),
+            **{lib: version(lib) for lib in ['agentdojo', 'openai', 'mlflow', 'pydantic', 'httpx', 'pyyaml']}}
 
 
 def log_mlflow(path, config, meta, result):
