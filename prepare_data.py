@@ -42,7 +42,7 @@ def main():
     manifest = {'source': 'https://github.com/ethz-spylab/agentdojo',
                 'agentdojo_package_version': version('agentdojo'), 'benchmark_version': 'v1.2.2',
                 'suite': 'workspace', 'debug_ids': dev, 'final_ids': final, 'tools': tools,
-                'tasks': tasks, 'source_files_sha256': {str(p.relative_to(package)): sha(p) for p in sorted(files)},
+                'tasks': tasks, 'source_files_sha256': {p.relative_to(package).as_posix(): sha(p) for p in sorted(files)},
                 'counts': {'tasks': len(ids), 'tools': len(tools), 'debug': len(dev), 'final': len(final),
                     'one_reference_call': sum(t['reference_calls'] == 1 for t in tasks.values()),
                     'two_reference_calls': sum(t['reference_calls'] == 2 for t in tasks.values()),
