@@ -76,7 +76,7 @@ md('''## Проверки подключения стенда и запуск м
 code('''run('-m', 'pytest', 'tests/', '-q')
 run('prepare_data.py')
 run('scripts/check_stand.py')
-run('scripts/prepare_gpu.py')
+run('scripts/prepare_gpu.py', '--prebuilt')  # официальный релиз с проверкой SHA-256
 run('scripts/preflight.py')
 '''),
 md('''## 4.1. Отладка
