@@ -24,6 +24,7 @@ def main():
     actual = {(r['task_id'], r['mode']) for r in rows}
     assert meta['debug'] and meta['status'] == 'completed' and len(rows) == 20 and actual == expected
     assert all(r['error'] is None and r['query_invocations'] == 1 and r['prompt_mismatches'] == 0 for r in rows)
+    assert all(r['stop_reason'] not in ('model_error', 'infrastructure_error') for r in rows), 'Resolve infrastructure errors before freezing'
     assert all(sha(p) == h for p, h in meta['input_sha256'].items()), 'Debug conditions changed'
     assert Path('hypothesis.md').exists(), 'Write the prediction before freezing'
     assert len(Path(args.review_notes).read_text(encoding='utf-8').strip()) >= 100, 'Actual trace review is required'
