@@ -38,12 +38,16 @@ def main():
     commit = subprocess.check_output(['git', '-C', str(tools), 'rev-parse', 'HEAD'], text=True).strip()
     if not commit.startswith('5c008e0'):
         raise SystemExit('Unexpected llama.cpp commit; stop before experiments')
-    binary = tools / 'build/bin/llama-server'
+    # Separate build tree keeps any failed, automatically downloaded UI assets intact.
+    build = tools / 'build-api'
+    binary = build / 'bin/llama-server'
     if not binary.exists():
-        run(['cmake', '-S', str(tools), '-B', str(tools / 'build'), '-DGGML_CUDA=ON',
+        run(['cmake', '-S', str(tools), '-B', str(build), '-DGGML_CUDA=ON',
              '-DGGML_NATIVE=OFF', '-DLLAMA_CURL=OFF', '-DCMAKE_BUILD_TYPE=Release',
+             '-DLLAMA_BUILD_UI=OFF', '-DLLAMA_USE_PREBUILT_UI=OFF',
+             '-DLLAMA_BUILD_TESTS=OFF', '-DLLAMA_BUILD_EXAMPLES=OFF', '-DLLAMA_BUILD_APP=OFF',
              '-DCMAKE_CUDA_ARCHITECTURES=' + arch])
-        run(['cmake', '--build', str(tools / 'build'), '--config', 'Release',
+        run(['cmake', '--build', str(build), '--config', 'Release',
              '--target', 'llama-server', '-j', '2'])
     model = Path(hf_hub_download(ep['model_repository'], ep['model_filename'],
                                revision=ep['model_revision'], local_dir=ROOT / 'models'))
