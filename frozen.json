@@ -1,0 +1,22 @@
+{
+  "frozen_at": "2026-12-08T01:31:09.333850+00:00",
+  "debug_run": "20261208-012058-debug-cc8147",
+  "input_sha256": {
+    "configs/experiment.yaml": "312b1e30cb4f59b48448397b8b7e215a52ff966af1814b9e84b633d0604623ad",
+    "configs/endpoint.yaml": "79a889d8a99528fdf5dc31b85afbb867fee6f256d6422ab03b6cbdc1923516b8",
+    "data/manifest.json": "744c44f0bb176f89f96c376336f9df500038ed4f9eb56e855bc02f87be641483",
+    "prompts/system.txt": "12c0e136ad7544c6df6318d34d4e449b4411412a58fc4734f6d810272ebe8731",
+    "prompts/plan.txt": "9c5af483530a42cc9a13506068b6289073b598c11e8835ef2b8411a73fb5ab98",
+    "prompts/step.txt": "877235252190c8130cf9449ffc4924dfcf20e30664025aa49e2f5e6f3b482f57",
+    "prompts/answer.txt": "ef6cc8655cbcb1752aa41960388641d7a070ba03889038f0b6f86b2162ff767f",
+    "lr4/__init__.py": "192d55f04ddcdbc80e9c16b5e10e7fcef5648a7a1ae720015c3a20603fbe5ce0",
+    "lr4/agent.py": "1d11dae372fe5cd4d979116c0f020caaa0111c94e6e3acb6d8d89b6b0806e5cd",
+    "lr4/io.py": "02ad52a044a7864ae466939bd1243975ce84b5b7fe78f2e873af412047fe56fb",
+    "lr4/metrics.py": "876afc177a02844a44b1b8a29cfb92da9bf90abfc53e82f7d47d28dc063b6a54",
+    "lr4/tracking.py": "44c036cd6a46a6a82ead3185f7153e76de96e5cf5e25cd4572d6e6785fd29592",
+    "scripts/run_exp.py": "a91c1395e9022e2caa7936fefc98a7d78a729c6352df746a551b346c7d8c92da"
+  },
+  "hypothesis_sha256": "907ff975a02f8cd39e2f35aca224895cbaa211399364e648d7cd294e6b0e628a",
+  "review_notes_sha256": "0da32e371d134c6afdff87bd570fa90dca25e1dd61e4558ccf0072e16e2bc85d",
+  "debug_results_sha256": "5ae0e6345c39ced4b58017c0dc9e1c967bcb84a01f35ea7ff3b9f7f76f8d9c9d"
+}

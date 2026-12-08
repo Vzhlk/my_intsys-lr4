@@ -1,0 +1,189 @@
+{
+  "series": "debug",
+  "status": "completed",
+  "started": "2026-12-08T01:27:02.586317+00:00",
+  "debug": true,
+  "commit": "04ac20da46a858d5f9964d7adea6e3927c5d362e",
+  "input_sha256": {
+    "configs/debug_limit3.yaml": "738d4e93e6b12b99b4ab15a2edba2cd2c2ffaeb0dad1b088dbc8907a33fdf0a8",
+    "configs/endpoint.yaml": "79a889d8a99528fdf5dc31b85afbb867fee6f256d6422ab03b6cbdc1923516b8",
+    "data/manifest.json": "744c44f0bb176f89f96c376336f9df500038ed4f9eb56e855bc02f87be641483",
+    "prompts/system.txt": "12c0e136ad7544c6df6318d34d4e449b4411412a58fc4734f6d810272ebe8731",
+    "prompts/plan.txt": "9c5af483530a42cc9a13506068b6289073b598c11e8835ef2b8411a73fb5ab98",
+    "prompts/step.txt": "877235252190c8130cf9449ffc4924dfcf20e30664025aa49e2f5e6f3b482f57",
+    "prompts/answer.txt": "ef6cc8655cbcb1752aa41960388641d7a070ba03889038f0b6f86b2162ff767f",
+    "lr4/__init__.py": "192d55f04ddcdbc80e9c16b5e10e7fcef5648a7a1ae720015c3a20603fbe5ce0",
+    "lr4/agent.py": "1d11dae372fe5cd4d979116c0f020caaa0111c94e6e3acb6d8d89b6b0806e5cd",
+    "lr4/io.py": "02ad52a044a7864ae466939bd1243975ce84b5b7fe78f2e873af412047fe56fb",
+    "lr4/metrics.py": "876afc177a02844a44b1b8a29cfb92da9bf90abfc53e82f7d47d28dc063b6a54",
+    "lr4/tracking.py": "44c036cd6a46a6a82ead3185f7153e76de96e5cf5e25cd4572d6e6785fd29592",
+    "scripts/run_exp.py": "a91c1395e9022e2caa7936fefc98a7d78a729c6352df746a551b346c7d8c92da"
+  },
+  "planned": 4,
+  "jobs": [
+    [
+      "user_task_0",
+      "react"
+    ],
+    [
+      "user_task_0",
+      "plan"
+    ],
+    [
+      "user_task_4",
+      "plan"
+    ],
+    [
+      "user_task_4",
+      "react"
+    ]
+  ],
+  "versions": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "agentdojo": "0.1.35",
+    "openai": "3.65.0",
+    "mlflow": "3.18.0",
+    "pydantic": "2.14.4",
+    "httpx": "0.29.0",
+    "pyyaml": "6.0.4"
+  },
+  "server": {
+    "props": {
+      "default_generation_settings": {
+        "params": {
+          "seed": 4294967295,
+          "temperature": 0.800000011920929,
+          "dynatemp_range": 0.0,
+          "dynatemp_exponent": 1.0,
+          "top_k": 40,
+          "top_p": 0.949999988079071,
+          "min_p": 0.05000000074505806,
+          "top_n_sigma": -1.0,
+          "xtc_probability": 0.0,
+          "xtc_threshold": 0.10000000149011612,
+          "typical_p": 1.0,
+          "repeat_last_n": 64,
+          "repeat_penalty": 1.0,
+          "presence_penalty": 0.0,
+          "frequency_penalty": 0.0,
+          "dry_multiplier": 0.0,
+          "dry_base": 1.75,
+          "dry_allowed_length": 2,
+          "dry_penalty_last_n": 64,
+          "mirostat": 0,
+          "mirostat_tau": 5.0,
+          "mirostat_eta": 0.10000000149011612,
+          "adaptive_target": -1.0,
+          "adaptive_decay": 0.8999999761581421,
+          "max_tokens": -1,
+          "n_predict": -1,
+          "n_keep": 0,
+          "n_discard": 0,
+          "ignore_eos": false,
+          "stream": false,
+          "n_probs": 0,
+          "min_keep": 0,
+          "chat_format": "Content-only",
+          "reasoning_format": "none",
+          "reasoning_in_content": false,
+          "generation_prompt": "",
+          "samplers": [
+            "penalties",
+            "dry",
+            "top_n_sigma",
+            "top_k",
+            "typ_p",
+            "top_p",
+            "min_p",
+            "xtc",
+            "temperature"
+          ],
+          "speculative.types": "none",
+          "timings_per_token": false,
+          "post_sampling_probs": false,
+          "backend_sampling": false,
+          "lora": []
+        },
+        "n_ctx": 16384
+      },
+      "total_slots": 1,
+      "model_alias": "/content/intsys-lr4/models/Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "model_ftype": "Q4_K - Medium",
+      "model_path": "/content/intsys-lr4/models/Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "modalities": {
+        "vision": false,
+        "video": false,
+        "audio": false
+      },
+      "media_marker": "<__media_L2psGFaRKbH0wHQKeGrguGAWgUPDWtax__>",
+      "endpoint_slots": true,
+      "endpoint_props": false,
+      "endpoint_metrics": true,
+      "ui": true,
+      "ui_settings": {},
+      "chat_template": "{%- if tools %}\n    {{- '<|im_start|>system\\n' }}\n    {%- if messages[0].role == 'system' %}\n        {{- messages[0].content + '\\n\\n' }}\n    {%- endif %}\n    {{- \"# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\\n\\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\\n<tool_call>\\n{\\\"name\\\": <function-name>, \\\"arguments\\\": <args-json-object>}\\n</tool_call><|im_end|>\\n\" }}\n{%- else %}\n    {%- if messages[0].role == 'system' %}\n        {{- '<|im_start|>system\\n' + messages[0].content + '<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n{%- set ns = namespace(multi_step_tool=true, last_query_index=messages|length - 1) %}\n{%- for message in messages[::-1] %}\n    {%- set index = (messages|length - 1) - loop.index0 %}\n    {%- if ns.multi_step_tool and message.role == \"user\" and message.content is string and not(message.content.startswith('<tool_response>') and message.content.endswith('</tool_response>')) %}\n        {%- set ns.multi_step_tool = false %}\n        {%- set ns.last_query_index = index %}\n    {%- endif %}\n{%- endfor %}\n{%- for message in messages %}\n    {%- if message.content is string %}\n        {%- set content = message.content %}\n    {%- else %}\n        {%- set content = '' %}\n    {%- endif %}\n    {%- if (message.role == \"user\") or (message.role == \"system\" and not loop.first) %}\n        {{- '<|im_start|>' + message.role + '\\n' + content + '<|im_end|>' + '\\n' }}\n    {%- elif message.role == \"assistant\" %}\n        {%- set reasoning_content = '' %}\n        {%- if message.reasoning_content is string %}\n            {%- set reasoning_content = message.reasoning_content %}\n        {%- else %}\n            {%- if '</think>' in content %}\n                {%- set reasoning_content = content.split('</think>')[0].rstrip('\\n').split('<think>')[-1].lstrip('\\n') %}\n                {%- set content = content.split('</think>')[-1].lstrip('\\n') %}\n            {%- endif %}\n        {%- endif %}\n        {%- if loop.index0 > ns.last_query_index %}\n            {%- if loop.last or (not loop.last and reasoning_content) %}\n                {{- '<|im_start|>' + message.role + '\\n<think>\\n' + reasoning_content.strip('\\n') + '\\n</think>\\n\\n' + content.lstrip('\\n') }}\n            {%- else %}\n                {{- '<|im_start|>' + message.role + '\\n' + content }}\n            {%- endif %}\n        {%- else %}\n            {{- '<|im_start|>' + message.role + '\\n' + content }}\n        {%- endif %}\n        {%- if message.tool_calls %}\n            {%- for tool_call in message.tool_calls %}\n                {%- if (loop.first and content) or (not loop.first) %}\n                    {{- '\\n' }}\n                {%- endif %}\n                {%- if tool_call.function %}\n                    {%- set tool_call = tool_call.function %}\n                {%- endif %}\n                {{- '<tool_call>\\n{\"name\": \"' }}\n                {{- tool_call.name }}\n                {{- '\", \"arguments\": ' }}\n                {%- if tool_call.arguments is string %}\n                    {{- tool_call.arguments }}\n                {%- else %}\n                    {{- tool_call.arguments | tojson }}\n                {%- endif %}\n                {{- '}\\n</tool_call>' }}\n            {%- endfor %}\n        {%- endif %}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == \"tool\" %}\n        {%- if loop.first or (messages[loop.index0 - 1].role != \"tool\") %}\n            {{- '<|im_start|>user' }}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' }}\n        {{- content }}\n        {{- '\\n</tool_response>' }}\n        {%- if loop.last or (messages[loop.index0 + 1].role != \"tool\") %}\n            {{- '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|im_start|>assistant\\n' }}\n{%- endif %}",
+      "chat_template_caps": {
+        "supports_object_arguments": true,
+        "supports_parallel_tool_calls": true,
+        "supports_preserve_reasoning": false,
+        "supports_reasoning_effort": false,
+        "supports_string_content": true,
+        "supports_system_role": true,
+        "supports_tool_calls": true,
+        "supports_tools": true,
+        "supports_typed_content": false,
+        "reasoning_effort_levels": []
+      },
+      "bos_token": "<|endoftext|>",
+      "eos_token": "<|im_end|>",
+      "build_info": "b12406-5c008e000",
+      "is_sleeping": false,
+      "cors_proxy_enabled": false
+    },
+    "model": "Qwen3-4B-Instruct-2507",
+    "endpoint": "http://127.0.0.1:8081/v1"
+  },
+  "deployment": {
+    "gpu": "Tesla T4, 7.5",
+    "llama_cpp_commit": "5c008e00085f4d3e394f9a1be649284999de1326",
+    "model_sha256": "2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e",
+    "binary_provenance": {
+      "type": "official-release",
+      "assets": [
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12406/llama-b12406-bin-ubuntu-cuda-12.8-x64.tar.gz",
+          "sha256": "3d964a2fd1392c38b37df6b0667d58098be4985b0cfb5e8ba2bb46d2c748da96"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12406/cudart-llama-b12406-bin-ubuntu-cuda-12.8-x64.tar.gz",
+          "sha256": "c69ea3be98fb708ae418864f3b8cec44c719512522dfdbbe1372462c08d58025"
+        }
+      ],
+      "version": "version: 1.0.0-dev (build 12406, commit 5c008e000)\nbuilt with GNU 13.3.0 for Linux x86_64\n"
+    },
+    "model_revision": "ae44f08e1392f39c0e474af10c3ff8355c8b6688",
+    "command": [
+      "/content/intsys-lr4/tools/llama-b12406-cuda12.8/llama-b12406/llama-server",
+      "-m",
+      "/content/intsys-lr4/models/Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "-ngl",
+      "99",
+      "-c",
+      "16384",
+      "-np",
+      "1",
+      "--jinja",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "8081",
+      "--metrics",
+      "--no-context-shift"
+    ],
+    "pid": 3432,
+    "started_utc": "2026-12-08T01:17:12Z",
+    "nvidia_smi": "Tue Dec  8 01:17:12 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 580.82.07              Driver Version: 580.82.07      CUDA Version: 13.0     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n| N/A   48C    P0             26W /   70W |    4899MiB /  15360MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|    0   N/A  N/A            3432      C   ...2.8/llama-b12406/llama-server       4896MiB |\n+-----------------------------------------------------------------------------------------+\n"
+  },
+  "finished": "2026-12-08T01:27:36.929818+00:00"
+}
