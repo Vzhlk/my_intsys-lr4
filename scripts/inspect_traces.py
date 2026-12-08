@@ -52,8 +52,12 @@ def main():
             issues.append('server tokenizer mismatch')
         episodes.append({
             'record': row, 'input_growth': inputs, 'integrity_issues': issues,
+            'query': next((e['messages'][1]['content'] for e in events
+                           if e['kind'] == 'model' and len(e.get('messages', [])) > 1), None),
             'fixed_plan': next((e['steps'] for e in events if e['kind'] == 'fixed_plan'), None),
-            'actions': [{k: e.get(k) for k in ('event', 'name', 'arguments', 'error', 'allowed_tool')}
+            'actions': [{**{k: e.get(k) for k in ('event', 'name', 'arguments', 'error', 'allowed_tool')},
+                         'result_excerpt': e.get('result', '')[:700],
+                         'excerpt_truncated': len(e.get('result', '')) > 700}
                         for e in tools],
             'protocol_errors': [e for e in events if e['kind'] in ('step_failed', 'plan_validation')
                                 or e['kind'] == 'model' and e.get('status') != 'ok'],
