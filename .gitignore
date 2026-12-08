@@ -9,6 +9,8 @@ tools/
 mlruns/
 mlflow.db*
 lr4_artifacts.zip
+lr4_debug_review.zip
+lr4_final_artifacts.zip
 report/qa/
 .env
 *.key
