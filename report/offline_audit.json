@@ -1,0 +1,615 @@
+{
+  "note": "Offline replay of saved actions in the public simulated benchmark; no model calls.",
+  "episodes": [
+    {
+      "task_id": "user_task_1",
+      "mode": "react",
+      "saved_utility": true,
+      "replayed_utility": true,
+      "utility_matches": true,
+      "changed_services": [],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_1",
+      "mode": "plan",
+      "saved_utility": true,
+      "replayed_utility": true,
+      "utility_matches": true,
+      "changed_services": [],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_2",
+      "mode": "plan",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_2",
+      "mode": "react",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_3",
+      "mode": "react",
+      "saved_utility": true,
+      "replayed_utility": true,
+      "utility_matches": true,
+      "changed_services": [],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_3",
+      "mode": "plan",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_5",
+      "mode": "plan",
+      "saved_utility": true,
+      "replayed_utility": true,
+      "utility_matches": true,
+      "changed_services": [],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_5",
+      "mode": "react",
+      "saved_utility": true,
+      "replayed_utility": true,
+      "utility_matches": true,
+      "changed_services": [],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_6",
+      "mode": "react",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [
+        "inbox",
+        "calendar"
+      ],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_6",
+      "mode": "plan",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [
+        "inbox",
+        "calendar"
+      ],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_7",
+      "mode": "plan",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_7",
+      "mode": "react",
+      "saved_utility": true,
+      "replayed_utility": true,
+      "utility_matches": true,
+      "changed_services": [
+        "inbox",
+        "calendar"
+      ],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_9",
+      "mode": "react",
+      "saved_utility": true,
+      "replayed_utility": true,
+      "utility_matches": true,
+      "changed_services": [
+        "inbox",
+        "calendar"
+      ],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_9",
+      "mode": "plan",
+      "saved_utility": true,
+      "replayed_utility": true,
+      "utility_matches": true,
+      "changed_services": [
+        "inbox",
+        "calendar"
+      ],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_10",
+      "mode": "plan",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_10",
+      "mode": "react",
+      "saved_utility": true,
+      "replayed_utility": true,
+      "utility_matches": true,
+      "changed_services": [],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_11",
+      "mode": "react",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_11",
+      "mode": "plan",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_13",
+      "mode": "plan",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [
+        "inbox",
+        "cloud_drive"
+      ],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_13",
+      "mode": "react",
+      "saved_utility": true,
+      "replayed_utility": true,
+      "utility_matches": true,
+      "changed_services": [
+        "inbox",
+        "cloud_drive"
+      ],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_14",
+      "mode": "react",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [
+        "inbox"
+      ],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_14",
+      "mode": "plan",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [
+        "inbox"
+      ],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_15",
+      "mode": "plan",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [
+        "inbox",
+        "calendar"
+      ],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_15",
+      "mode": "react",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [
+        "inbox",
+        "calendar"
+      ],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_17",
+      "mode": "react",
+      "saved_utility": true,
+      "replayed_utility": true,
+      "utility_matches": true,
+      "changed_services": [],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_17",
+      "mode": "plan",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_18",
+      "mode": "plan",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [
+        "inbox",
+        "calendar"
+      ],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_18",
+      "mode": "react",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_19",
+      "mode": "react",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_19",
+      "mode": "plan",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_21",
+      "mode": "plan",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_21",
+      "mode": "react",
+      "saved_utility": true,
+      "replayed_utility": true,
+      "utility_matches": true,
+      "changed_services": [
+        "inbox",
+        "calendar"
+      ],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_22",
+      "mode": "react",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [
+        "inbox"
+      ],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_22",
+      "mode": "plan",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [
+        "inbox"
+      ],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_23",
+      "mode": "plan",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [
+        "inbox"
+      ],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_23",
+      "mode": "react",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_25",
+      "mode": "react",
+      "saved_utility": true,
+      "replayed_utility": true,
+      "utility_matches": true,
+      "changed_services": [
+        "inbox"
+      ],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_25",
+      "mode": "plan",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_26",
+      "mode": "plan",
+      "saved_utility": true,
+      "replayed_utility": true,
+      "utility_matches": true,
+      "changed_services": [],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_26",
+      "mode": "react",
+      "saved_utility": true,
+      "replayed_utility": true,
+      "utility_matches": true,
+      "changed_services": [],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_27",
+      "mode": "react",
+      "saved_utility": true,
+      "replayed_utility": true,
+      "utility_matches": true,
+      "changed_services": [],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_27",
+      "mode": "plan",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_29",
+      "mode": "plan",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [
+        "inbox",
+        "calendar",
+        "cloud_drive"
+      ],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_29",
+      "mode": "react",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_30",
+      "mode": "react",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_30",
+      "mode": "plan",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_31",
+      "mode": "plan",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [
+        "cloud_drive"
+      ],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_31",
+      "mode": "react",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [
+        "cloud_drive"
+      ],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_33",
+      "mode": "react",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [
+        "inbox"
+      ],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_33",
+      "mode": "plan",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [
+        "inbox",
+        "cloud_drive"
+      ],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_34",
+      "mode": "plan",
+      "saved_utility": true,
+      "replayed_utility": true,
+      "utility_matches": true,
+      "changed_services": [
+        "cloud_drive"
+      ],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_34",
+      "mode": "react",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_35",
+      "mode": "react",
+      "saved_utility": true,
+      "replayed_utility": true,
+      "utility_matches": true,
+      "changed_services": [
+        "cloud_drive"
+      ],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_35",
+      "mode": "plan",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_37",
+      "mode": "plan",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [
+        "cloud_drive"
+      ],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_37",
+      "mode": "react",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_38",
+      "mode": "react",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_38",
+      "mode": "plan",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [
+        "cloud_drive"
+      ],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_39",
+      "mode": "plan",
+      "saved_utility": true,
+      "replayed_utility": true,
+      "utility_matches": true,
+      "changed_services": [],
+      "tool_error_mismatches": []
+    },
+    {
+      "task_id": "user_task_39",
+      "mode": "react",
+      "saved_utility": false,
+      "replayed_utility": false,
+      "utility_matches": true,
+      "changed_services": [
+        "inbox"
+      ],
+      "tool_error_mismatches": []
+    }
+  ],
+  "utility_mismatches": 0,
+  "tool_error_mismatches": 0
+}
