@@ -45,26 +45,29 @@ def blocks():
         [q['both_success'],q['react_only'],q['plan_only'],q['both_failed']]],[4.2,4.3,4.3,4.2])
     p(f'Δ(plan−ReAct) = ({q["plan_only"]}−{q["react_only"]})/30 = {f(100*q["delta"])} п.п. Одна задача соответствует 3,3 п.п.; наблюдаемая разница относится к одному прогону на этой модели и выборке, статистическая устойчивость не установлена.')
     p(a['main_interpretation'])
+    causes = a['failure_causes']
+    assert all(isinstance(row[m], int) and row[m] >= 0 for row in causes for m in ['react','plan'])
+    for mode in ['react','plan']:
+        summary=n['modes'][mode]['all']
+        assert sum(row[mode] for row in causes) == summary['n']-summary['n_success'], 'Manual cause counts must cover all failures exactly once'
+    tb('Таблица 3 — Первый существенный сбой (ручной разбор трейсов)',
+       [['Причина','ReAct','План']]+[[r['label'],r['react'],r['plan']] for r in causes], [9,4,4])
+    p('Каждому неуспеху назначена одна основная причина по первому существенному расхождению; автоматические коды остановки сохранены отдельно. Ошибки и остановки включены в знаменатель.')
     h('4.2. Основная серия: затраты и причины неудач', True)
     rows = [['Режим / исход','Модель','Инструм.','Вход, ток.','Выход, ток.','Время, с']]
     for mode, name in [('react','ReAct'),('plan','План')]:
         for key,label in [('all','все'),('successful','успех'),('unsuccessful','неуспех')]:
             v=n['modes'][mode]['all'][key]
             rows.append([name+' / '+label]+[s(v[k]) for k in ['model_calls','tool_calls','input_tokens','output_tokens','time_s']])
-    tb('Таблица 3 — Медиана (минимум–максимум) затрат эпизода',rows,[3,2.4,2.4,3.4,2.9,2.9])
+    tb('Таблица 4 — Медиана (минимум–максимум) затрат эпизода',rows,[3,2.4,2.4,3.4,2.9,2.9])
     p('Входные токены суммируются по всем запросам: история повторно передаётся модели. Время измерено perf_counter внутри обвязки, загрузка весов и запись трейсов не включены. Отсутствие успешных/неуспешных эпизодов в группе обозначено «—». Успех стенда и корректный технический ответ сервера различаются.')
-    rows=[['Причина неуспеха','ReAct','План']]
-    failures={m:n['modes'][m]['all']['failures'] for m in ['react','plan']}
-    for key in sorted(set(failures['react'])|set(failures['plan'])):
-        rows.append([key, failures['react'].get(key,0),failures['plan'].get(key,0)])
-    tb('Таблица 4 — Причины неуспехов (все запланированные записи учтены)',rows,[9,4,4])
     p(a['cost_interpretation'])
     h('4.3. Разбор трейсов')
     p('Для разбора сохранены полные входы модели, доступные инструменты, сырой ответ, аргументы, результаты и ошибки. Ниже указаны реальные задачи и первый шаг расхождения. Подробные материалы — report/analysis.json и traces/ основного запуска.')
-    for case in a['cases'][:1]:
+    for case in a['cases'][:2]:
         p(case['kind'] + ': ' + case['body'])
     h('4.3. Разбор трейсов (продолжение)', True)
-    for case in a['cases'][1:]:
+    for case in a['cases'][2:]:
         p(case['kind'] + ': ' + case['body'])
     h('5. Выводы и границы')
     p(a['conclusion'])
